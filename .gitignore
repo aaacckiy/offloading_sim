@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Testing / caching
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.csv
+
+# Throwaway speedup self-check output (see run_series_parallel.py, QUICK_CHECK=True) -
+# not real experiment data, safe to regenerate/discard.
+quick_check_log.csv
