@@ -1,0 +1,8 @@
+# Передається k3d при створенні кластера (--registry-config registries.yaml).
+# Декларує registry-ендпойнт, що проходить через toxiproxy, як дозволений HTTP
+# (без TLS) для containerd на кожному вузлі k3d. Ім'я хоста "toxiproxy" —
+# DNS-ім'я контейнера toxiproxy всередині docker-мережі кластера.
+mirrors:
+  "toxiproxy:5050":
+    endpoint:
+      - "http://toxiproxy:5050"

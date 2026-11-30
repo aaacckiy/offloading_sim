@@ -1,0 +1,22 @@
+# Синтетичний образ img1000: номінальний розмір 1000 МБ, 3 шари
+# (шари: 333МБ, 333МБ, 334МБ).
+#
+# Згенеровано generate_dockerfiles.py -- НЕ редагувати вручну, редагувати
+# SIZES_MB у цьому скрипті (і синхронно SIZES_MB у harness/r1_driver.py).
+#
+# КРИТИЧНО: дані з /dev/urandom, а не з нулів/dd .../dev/zero -- registry
+# зберігає й передає шари у СТИСНЕНОМУ (gzip) вигляді, і нульові/розріджені
+# файли стискаються в десятки-сотні разів, що зробить пілот безглуздим
+# (образ "1000 МБ" прокачається за частки секунди незалежно від
+# β_reg). /dev/urandom дає практично нестисливі дані -- як і реальні
+# стиснені бінарні шари (ваги моделей, скомпільований код тощо).
+FROM busybox:stable
+
+RUN dd if=/dev/urandom of=/blob_1.bin bs=1M count=333 2>/dev/null && \
+    dd if=/dev/urandom of=/blob_2.bin bs=1M count=333 2>/dev/null && \
+    dd if=/dev/urandom of=/blob_3.bin bs=1M count=334 2>/dev/null
+
+LABEL testbed.nominal_size_mb="1000"
+LABEL testbed.image_id="img1000"
+
+CMD ["sh", "-c", "echo __START__ $(date -u +%s.%N); sleep ${SLEEP_SECONDS:-3}; echo __DONE__ $(date -u +%s.%N)"]

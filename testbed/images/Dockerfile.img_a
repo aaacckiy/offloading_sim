@@ -1,0 +1,19 @@
+# Синтетичний образ A: номінальний розмір ~300 МБ, 3 шари.
+#
+# КРИТИЧНО: дані беруться з /dev/urandom, а не з нулів чи з dd ... /dev/zero.
+# Registry зберігає й передає ШАРИ У СТИСНЕНОМУ (gzip) ВИГЛЯДІ. Нульові або
+# розріджені файли стискаються в десятки-сотні разів і зроблять пілот
+# безглуздим: образ "300 МБ" прокачається за частки секунди незалежно від
+# β_reg. /dev/urandom дає практично нестисливі дані — так само, як реальні
+# стиснені бінарні шари (ваги моделей, скомпільований код, вже стиснені
+# артефакти).
+FROM busybox:stable
+
+RUN dd if=/dev/urandom of=/blob_a1.bin bs=1M count=100 2>/dev/null && \
+    dd if=/dev/urandom of=/blob_a2.bin bs=1M count=100 2>/dev/null && \
+    dd if=/dev/urandom of=/blob_a3.bin bs=1M count=100 2>/dev/null
+
+LABEL testbed.nominal_size_mb="300"
+LABEL testbed.image_id="img_a"
+
+CMD ["sh", "-c", "echo __START__ $(date -u +%s.%N); sleep ${SLEEP_SECONDS:-3}; echo __DONE__ $(date -u +%s.%N)"]

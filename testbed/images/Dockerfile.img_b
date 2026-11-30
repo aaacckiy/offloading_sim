@@ -1,0 +1,12 @@
+# Синтетичний образ B: номінальний розмір ~700 МБ, 3 шари.
+# Див. застереження щодо /dev/urandom у Dockerfile.img_a.
+FROM busybox:stable
+
+RUN dd if=/dev/urandom of=/blob_b1.bin bs=1M count=233 2>/dev/null && \
+    dd if=/dev/urandom of=/blob_b2.bin bs=1M count=233 2>/dev/null && \
+    dd if=/dev/urandom of=/blob_b3.bin bs=1M count=234 2>/dev/null
+
+LABEL testbed.nominal_size_mb="700"
+LABEL testbed.image_id="img_b"
+
+CMD ["sh", "-c", "echo __START__ $(date -u +%s.%N); sleep ${SLEEP_SECONDS:-3}; echo __DONE__ $(date -u +%s.%N)"]
